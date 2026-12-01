@@ -13,6 +13,7 @@ Versión 3.1 (Refinamiento Ergonómico y Estética Farmacéutica Pastel):
 
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import logging
 from pathlib import Path

@@ -1,8 +1,8 @@
 ﻿modelo,tipo_umbral,umbral,accuracy,precision,recall_sensibilidad,f1_score,f2_score_clinico,roc_auc,pr_auc
-Baseline,Estandar (0.50),0.5,0.8605,0.0,0.0,0.0,0.0,0.5,0.1395
-RandomForest,Estandar (0.50),0.5,0.6977,0.0,0.0,0.0,0.0,0.1351,0.0933
-RandomForest,Clinico Optimo (0.05),0.05,0.1395,0.1395,1.0,0.2449,0.4478,0.1351,0.0933
-XGBoost,Estandar (0.50),0.5,0.6512,0.0,0.0,0.0,0.0,0.1689,0.0978
-XGBoost,Clinico Optimo (0.05),0.05,0.1395,0.1395,1.0,0.2449,0.4478,0.1689,0.0978
-LogisticRegression,Estandar (0.50),0.5,0.6977,0.0,0.0,0.0,0.0,0.1396,0.0947
-LogisticRegression,Clinico Optimo (0.05),0.05,0.2093,0.1316,0.8333,0.2273,0.4032,0.1396,0.0947
+Baseline,Estandar (0.50),0.5,0.8837,0.0,0.0,0.0,0.0,0.5,0.1163
+RandomForest,Estandar (0.50),0.5,0.6512,0.0,0.0,0.0,0.0,0.3737,0.1063
+RandomForest,Clinico Optimo (0.05),0.05,0.1163,0.1163,1.0,0.2083,0.3968,0.3737,0.1063
+XGBoost,Estandar (0.50),0.5,0.6744,0.0,0.0,0.0,0.0,0.4447,0.1202
+XGBoost,Clinico Optimo (0.05),0.05,0.1163,0.1163,1.0,0.2083,0.3968,0.4447,0.1202
+LogisticRegression,Estandar (0.50),0.5,0.6744,0.0,0.0,0.0,0.0,0.3842,0.1108
+LogisticRegression,Clinico Optimo (0.05),0.05,0.186,0.1053,0.8,0.186,0.3448,0.3842,0.1108

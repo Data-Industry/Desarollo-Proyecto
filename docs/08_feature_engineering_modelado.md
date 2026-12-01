@@ -113,13 +113,13 @@ La muestra es pequeña y estas cifras no permiten afirmar que precio, volumen o 
 |---|---:|
 | filas del dataset final | 43 |
 | columnas totales | 69 |
-| target 0 | 37 |
-| target 1 | 6 |
-| porcentaje positivo | 14.0% |
+| target 0 | 38 |
+| target 1 | 5 |
+| porcentaje positivo | 11.6% |
 | variables con variación para correlación (sin target) | 8 |
 | variables numéricas constantes | 25 |
-| valores faltantes finales | 215 |
-| cobertura de lags | 100.0% |
+| valores faltantes finales | 903 |
+| cobertura de lags | 0.0% |
 | cobertura de tipo de cambio | 100.0% |
 | cobertura de calendario | 0.0% |
 | cobertura geográfica a nivel producto | 0.0% |
