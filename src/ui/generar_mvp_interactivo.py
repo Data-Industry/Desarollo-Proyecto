@@ -395,6 +395,17 @@ def construir_html_mvp(
       box-shadow: 0 4px 12px rgba(45, 106, 79, 0.07);
     }}
 
+    .card-calculadora {{
+      background-color: #e5e7eb;
+      border: 1.5px solid #b5bcc6;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      transition: all 0.2s ease-in-out;
+    }}
+    .card-calculadora:hover {{
+      border-color: #94a3b8;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.11);
+    }}
+
     .transition-scale {{
       transition: transform 0.15s ease-in-out, background-color 0.15s ease;
     }}
@@ -422,41 +433,138 @@ def construir_html_mvp(
 </head>
 <body class="bg-[#f7faf8] text-slate-800 antialiased font-sans min-h-screen">
 
-  <!-- ENCABEZADO ACCESIBLE CON BOTONES EXPLÍCITOS DE TAMAÑO DE LETRA (US-34) -->
-  <header class="bg-[#1b4332] text-white shadow-sm sticky top-0 z-50 border-b border-[#2d6a4f]">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl" aria-hidden="true">🩺</span>
-        <div>
-          <h1 class="text-xl md:text-2xl font-black tracking-tight text-white">Comparador de Insulina para Jubilados</h1>
-          <p class="text-emerald-100/90 text-xs md:text-sm font-medium">Santa Cruz de la Sierra • Precios publicados por Farmacorp, Chávez y Telchi</p>
+  <!-- ENCABEZADO ACCESIBLE: TÍTULO + LETRA + AUDIO APILADOS A LA IZQUIERDA, CHATBOT BLANCO ARRIBA A LA DERECHA -->
+  <header id="siteHeader" class="bg-[#1b4332] text-white shadow-md sticky top-0 z-50 border-b border-[#2d6a4f]">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+      <!-- COLUMNA IZQUIERDA: TÍTULO + CONTROLES DE LETRA + CONTROLES DE AUDIO (TODO DENTRO DE LA FRANJA VERDE) -->
+      <div class="flex flex-col gap-2.5 flex-1">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl shrink-0" aria-hidden="true">🩺</span>
+          <div>
+            <h1 class="text-xl md:text-2xl font-black tracking-tight text-white leading-tight">Comparador de Insulina para Jubilados</h1>
+            <p class="text-emerald-100/90 text-xs md:text-sm font-medium mt-0.5">Santa Cruz de la Sierra • Precios publicados por Farmacorp, Chávez y Telchi</p>
+          </div>
+        </div>
+
+        <!-- CONTROLES DE ACCESIBILIDAD DEBAJO DEL TÍTULO (2 FILAS APILADAS: LETRA ARRIBA / AUDIO ABAJO) -->
+        <div class="flex flex-col gap-1.5 bg-[#2d6a4f]/75 p-2 rounded-xl border border-emerald-500/40 w-fit max-w-full">
+          <!-- Fila 1: Tamaño de letra -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Tamaño de letra:</span>
+            <button id="btnFontMinus" onclick="ajustarFuente(-0.1)" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-950 font-bold text-xs hover:bg-white focus-ring transition-scale flex items-center gap-1" title="Achicar tamaño de letra" aria-label="Achicar tamaño de letra">
+              <span>🔍➖</span> Achicar letra
+            </button>
+            <span id="lblFontScale" class="text-xs font-extrabold text-white px-1 min-w-[40px] text-center">100%</span>
+            <button id="btnFontPlus" onclick="ajustarFuente(0.1)" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-950 font-bold text-xs hover:bg-white focus-ring transition-scale flex items-center gap-1" title="Agrandar tamaño de letra" aria-label="Agrandar tamaño de letra">
+              <span>🔍➕</span> Agrandar letra
+            </button>
+          </div>
+
+          <!-- Fila 2: Bienvenida, Detener y Velocidad del audio (debajo de tamaño de letra) -->
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-emerald-500/40 pt-1.5">
+            <button id="btnAudioBienvenida" onclick="leerResumenVoz()" class="px-2.5 py-1 rounded-lg bg-[#fef3c7] text-[#78350f] border border-[#fde68a] font-extrabold text-xs flex items-center gap-1 hover:bg-[#fde68a] focus-ring transition-scale" title="Escuchar mensaje de bienvenida en voz alta" aria-label="Escuchar mensaje de bienvenida">
+              <span>🔊</span> <span>Bienvenida</span>
+            </button>
+            <button id="btnDetenerAudioHeader" onclick="detenerAudio()" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 font-extrabold text-xs flex items-center gap-1 hover:bg-rose-200 focus-ring transition-scale" title="Detener audio en cualquier momento" aria-label="Detener audio">
+              <span>⏹️</span> <span>Detener</span>
+            </button>
+            <!-- Selector de velocidad de voz x1, x1.5, x2 (US-42) -->
+            <div class="flex items-center gap-0.5 bg-[#1b4332] p-0.5 rounded-lg border border-emerald-500/40" title="Velocidad de reproducción de voz">
+              <span class="text-[10px] text-emerald-200 font-bold px-1">Vel:</span>
+              <button type="button" onclick="cambiarVelocidadAudio(1.0, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-white text-[#1b4332] border border-[#2d6a4f]" title="Velocidad normal (1x)">1x</button>
+              <button type="button" onclick="cambiarVelocidadAudio(1.5, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-transparent text-emerald-100 border border-transparent hover:text-white" title="Velocidad rápida (1.5x)">1.5x</button>
+              <button type="button" onclick="cambiarVelocidadAudio(2.0, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-transparent text-emerald-100 border border-transparent hover:text-white" title="Velocidad doble (2x)">2x</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- CONTROLES DE ACCESIBILIDAD SENIOR: ACHICAR / AGRANDAR LETRA CON TEXTO EXPLÍCITO -->
-      <div class="flex items-center gap-1.5 sm:gap-2 bg-[#2d6a4f]/70 p-1.5 rounded-xl border border-emerald-500/40">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-100 hidden lg:inline">Tamaño de letra:</span>
-        <button id="btnFontMinus" onclick="ajustarFuente(-0.1)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-950 font-bold text-xs md:text-sm hover:bg-white focus-ring transition-scale flex items-center gap-1" title="Achicar tamaño de letra" aria-label="Achicar tamaño de letra">
-          <span>🔍➖</span> Achicar letra
+      <!-- COLUMNA SUPERIOR DERECHA: BOTÓN BLANCO DEL CHATBOT + VENTANA DESPLEGABLE (US-39) -->
+      <div id="contenedorChatbotFlotante" class="relative self-end md:self-start shrink-0 print:hidden">
+        <!-- Botón Principal en Blanco con Texto Negro para Resaltar sobre el Encabezado Verde -->
+        <button id="btnToggleChatbot" onclick="toggleChatbot()" class="bg-white hover:bg-slate-100 text-slate-900 px-4 py-2.5 rounded-full shadow-lg border-2 border-slate-200 flex items-center gap-2 transition-all transform hover:scale-105 focus-ring" aria-label="Abrir asistente de consulta" aria-expanded="false">
+          <span class="text-lg" aria-hidden="true">💬</span>
+          <span class="font-extrabold text-xs md:text-sm tracking-tight text-slate-900">¿Preguntas sobre Insulina?</span>
+          <span id="badgeChatbotNotif" class="bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">En vivo</span>
         </button>
-        <span id="lblFontScale" class="text-xs font-extrabold text-white px-1.5 min-w-[42px] text-center">100%</span>
-        <button id="btnFontPlus" onclick="ajustarFuente(0.1)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-950 font-bold text-xs md:text-sm hover:bg-white focus-ring transition-scale flex items-center gap-1" title="Agrandar tamaño de letra" aria-label="Agrandar tamaño de letra">
-          <span>🔍➕</span> Agrandar letra
-        </button>
-        <div class="flex items-center gap-1 border-l border-emerald-500/40 pl-1.5 sm:pl-2">
-          <button id="btnAudioBienvenida" onclick="leerResumenVoz()" class="px-2.5 py-1.5 rounded-lg bg-[#fef3c7] text-[#78350f] border border-[#fde68a] font-extrabold text-xs md:text-sm flex items-center gap-1 hover:bg-[#fde68a] focus-ring transition-scale" title="Escuchar mensaje de bienvenida en voz alta" aria-label="Escuchar mensaje de bienvenida">
-            <span>🔊</span> <span>Bienvenida</span>
-          </button>
-          <button id="btnDetenerAudioHeader" onclick="detenerAudio()" class="px-2 py-1.5 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 font-extrabold text-xs md:text-sm flex items-center gap-1 hover:bg-rose-200 focus-ring transition-scale" title="Detener audio en cualquier momento" aria-label="Detener audio">
-            <span>⏹️</span> <span>Detener</span>
-          </button>
-          <!-- Selector de velocidad de voz x1, x1.5, x2 (US-42) -->
-          <div class="flex items-center gap-0.5 ml-1 bg-[#1b4332] p-0.5 rounded-lg border border-emerald-500/40" title="Velocidad de reproducción de voz">
-            <span class="text-[10px] text-emerald-200 font-bold px-1 hidden xl:inline">Vel:</span>
-            <button type="button" onclick="cambiarVelocidadAudio(1.0, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-white text-[#1b4332] border border-[#2d6a4f]" title="Velocidad normal (1x)">1x</button>
-            <button type="button" onclick="cambiarVelocidadAudio(1.5, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-transparent text-emerald-100 border border-transparent hover:text-white" title="Velocidad rápida (1.5x)">1.5x</button>
-            <button type="button" onclick="cambiarVelocidadAudio(2.0, this)" class="btn-vel-audio px-1.5 py-0.5 text-xs font-black rounded bg-transparent text-emerald-100 border border-transparent hover:text-white" title="Velocidad doble (2x)">2x</button>
+
+        <!-- Ventana Modal del Chatbot (se despliega hacia abajo desde la parte superior derecha) -->
+        <div id="modalChatbot" class="hidden absolute right-0 top-full mt-2 w-[92vw] sm:w-[410px] max-h-[75vh] bg-white text-slate-800 rounded-2xl shadow-2xl border border-emerald-300 flex flex-col overflow-hidden animate-fadeIn z-50" role="dialog" aria-modal="true" aria-labelledby="chatHeaderTitle">
+          
+          <!-- Encabezado con Estética Amigable Senior y WhatsApp -->
+          <div class="bg-[#1b4332] text-white p-3.5 flex items-center justify-between border-b border-[#2d6a4f]">
+            <div class="flex items-center gap-2.5">
+              <div class="relative">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-[#1b4332] flex items-center justify-center font-extrabold text-xl shadow-xs" aria-hidden="true">
+                  🩺
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#1b4332] rounded-full" title="En línea"></span>
+              </div>
+              <div>
+                <h2 id="chatHeaderTitle" class="font-extrabold text-sm md:text-base leading-tight">Asistente de Insulina</h2>
+                <p class="text-emerald-100/90 text-xs font-medium">Santa Cruz • Farmacorp, Chávez y Telchi</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="btnAudioChatHeader" onclick="leerUltimoMensajeBot()" class="p-1.5 text-emerald-100 hover:text-white hover:bg-[#2d6a4f] rounded-lg transition-colors focus-ring" title="Escuchar último mensaje en voz alta" aria-label="Escuchar respuesta en voz alta">
+                🔊
+              </button>
+              <button id="btnDetenerChatHeader" onclick="detenerAudio()" class="p-1.5 text-rose-200 hover:text-white hover:bg-rose-700/80 rounded-lg transition-colors focus-ring" title="Detener audio inmediatamente" aria-label="Detener audio">
+                ⏹️
+              </button>
+              <button id="btnCerrarChatbot" onclick="toggleChatbot(false)" class="p-1.5 text-emerald-100 hover:text-white hover:bg-[#2d6a4f] rounded-lg transition-colors focus-ring" title="Cerrar ventana del asistente" aria-label="Cerrar chat">
+                ✕
+              </button>
+            </div>
           </div>
+
+          <!-- Píldoras de Consulta Rápida (Senior-Friendly: sin necesidad de escribir) -->
+          <div class="bg-[#f0f7f2] border-b border-emerald-100 px-3 py-2">
+            <p class="text-[11px] font-bold text-emerald-950 uppercase tracking-wider mb-1">Preguntas Frecuentes:</p>
+            <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+              <button type="button" onclick="enviarPreguntaRapida('¿Cuándo me conviene comprar para evitar quiebre de stock?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
+                Cuándo comprar
+              </button>
+              <button type="button" onclick="enviarPreguntaRapida('¿Dónde está más barata la Lantus?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
+                💰 ¿Lantus más barata?
+              </button>
+              <button type="button" onclick="enviarPreguntaRapida('¿Hay stock seguro de Novolin N?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
+                🚦 ¿Stock de Novolin N?
+              </button>
+              <button type="button" onclick="enviarPreguntaRapida('Farmacias en el 2do anillo')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
+                📍 2do Anillo
+              </button>
+              <button type="button" onclick="enviarPreguntaRapida('Uso 30 UI al día, ¿cuánto gasto al mes?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
+                Gasto 30 UI/día
+              </button>
+            </div>
+          </div>
+
+          <!-- Área de Conversación (Historial de Mensajes) -->
+          <div id="chatMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto max-h-[340px] bg-[#f7faf8] text-xs md:text-sm">
+            <!-- Renderizado dinámico de mensajes -->
+          </div>
+
+          <!-- Indicador de grabación de voz (oculto por defecto) -->
+          <div id="estadoVozChat" class="hidden px-3 py-1.5 bg-rose-50 border-t border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
+              <span id="textoEstadoVozChat">Escuchando... habla tu consulta ahora</span>
+            </span>
+            <button type="button" onclick="detenerDictadoVoz()" class="text-[11px] underline font-extrabold text-rose-900 hover:text-rose-700">Detener</button>
+          </div>
+
+          <!-- Barra de Entrada de Texto, Audio por Voz y Envío -->
+          <form id="formChatbot" onsubmit="enviarMensajeUsuario(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-1.5">
+            <button type="button" id="btnVozChat" onclick="alternarDictadoVoz()" class="px-2.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#1b4332] border border-emerald-300 font-bold rounded-xl transition-scale shadow-2xs flex items-center justify-center shrink-0 focus-ring" title="Mandar consulta por voz (micrófono)" aria-label="Dictar consulta por voz" aria-pressed="false">
+              <span id="iconoVozChat" class="text-base leading-none" aria-hidden="true">🎤</span>
+            </button>
+            <input id="inputMensajeChat" type="text" placeholder="Escribe o toca 🎤 para hablar..." autocomplete="off" class="flex-1 min-w-0 px-3 py-2 text-xs md:text-sm border border-slate-300 rounded-xl focus:border-[#2d6a4f] focus-ring text-slate-800" aria-label="Escribe o dicta tu consulta sobre insulina" />
+            <button type="submit" id="btnEnviarMensaje" class="px-3.5 py-2 bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-bold rounded-xl transition-scale shadow-xs flex items-center gap-1 shrink-0 focus-ring" title="Enviar consulta">
+              <span>Enviar</span>
+              <span aria-hidden="true">➤</span>
+            </button>
+          </form>
         </div>
       </div>
     </div>
@@ -466,11 +574,11 @@ def construir_html_mvp(
   <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
 
     <!-- BANNER DE BIENVENIDA LIMPIO Y EMPÁTICO -->
-    <section class="card-pastel rounded-2xl p-5 md:p-6 border border-emerald-200/90 bg-[#f4f9f5] flex flex-col md:flex-row gap-5 items-center justify-between" aria-labelledby="sec-resumen">
-      <div class="space-y-2">
+    <section class="rounded-2xl p-5 md:p-6 border border-emerald-200/90 bg-[#f4f9f5] shadow-xs flex flex-col md:flex-row gap-5 items-center justify-between" aria-labelledby="sec-resumen">
+      <div class="space-y-2.5">
         <div>
-          <h2 id="sec-resumen" class="text-lg md:text-2xl font-black text-[#1b4332] flex items-center gap-2">
-            <span>👋</span> ¡Bienvenido! Compara precios y ahorra en tu insulina
+          <h2 id="sec-resumen" class="text-lg md:text-2xl font-black text-[#1b4332]">
+            ¡Bienvenido! Compara precios y ahorra en tu insulina
           </h2>
         </div>
         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
@@ -478,6 +586,12 @@ def construir_html_mvp(
         </p>
         <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-100/70 px-3 py-1 rounded-full border border-emerald-300">
           <span>✓</span> Precios verificados en Santa Cruz de la Sierra • Corte al {texto_fecha_corte}
+        </div>
+        <div class="pt-1">
+          <a href="#paso-1-buscar" onclick="irAPasoUno(event)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-extrabold text-sm md:text-base shadow-sm transition-scale focus-ring">
+            <span>Buscar ya</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
       <div class="flex flex-row md:flex-col gap-2.5 shrink-0">
@@ -504,7 +618,7 @@ def construir_html_mvp(
           </p>
         </div>
         <div id="badgeSemaforoGlobal" class="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-extrabold flex items-center gap-1.5 badge-verde shadow-xs">
-          <span>ℹ️</span> <span>DISPONIBILIDAD OBSERVADA: {resumen['total_verde']} VERDE • {resumen['total_amarillo']} AMARILLO • {resumen['total_rojo']} ROJO</span>
+          <span>DISPONIBILIDAD OBSERVADA: {resumen['total_verde']} VERDE • {resumen['total_amarillo']} AMARILLO • {resumen['total_rojo']} ROJO</span>
         </div>
       </div>
 
@@ -539,17 +653,16 @@ def construir_html_mvp(
     </section>
 
     <!-- GLOSARIO CIUDADANO COMPACTO Y NO INVASIVO (US-34) -->
-    <section id="sec-glosario" class="card-pastel rounded-xl p-3 border border-emerald-200/80 bg-emerald-50/40" aria-label="Glosario Ciudadano">
+    <section id="sec-glosario" class="rounded-xl p-3.5 border border-emerald-200/80 bg-emerald-50/40 shadow-xs" aria-label="Glosario Ciudadano">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="text-xl">📖</span>
           <div>
             <h2 class="text-sm md:text-base font-bold text-emerald-950 inline">Glosario de Términos Amigables:</h2>
             <span class="text-xs text-slate-500 ml-1 hidden sm:inline">Pasa el mouse o presiona el botón para consultar definiciones sencillas</span>
           </div>
         </div>
         <button id="btnToggleGlosario" onclick="toggleGlosario()" onmouseenter="mostrarGlosario(true)" class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-300 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1.5 shadow-xs focus-ring transition-scale" aria-expanded="false" aria-controls="glosarioContenido">
-          <span>📖 Glosario de Términos</span>
+          <span>Glosario de Términos</span>
           <span id="iconoGlosario" class="text-xs">▼</span>
         </button>
       </div>
@@ -558,8 +671,8 @@ def construir_html_mvp(
       <div id="glosarioContenido" class="hidden mt-3 pt-3 border-t border-emerald-200/70 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 animate-fadeIn">
         <!-- Tarjeta 1: Quiebre de stock -->
         <div class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs space-y-1">
-          <div class="flex items-center gap-1.5 text-emerald-900 font-extrabold text-xs md:text-sm">
-            <span>📦</span> ¿Qué es "Quiebre de stock"?
+          <div class="text-emerald-900 font-extrabold text-xs md:text-sm">
+            ¿Qué es "Quiebre de stock"?
           </div>
           <p class="text-slate-600 text-xs leading-relaxed">
             Situación en la que una farmacia reporta que agotó sus existencias de una insulina y no puede reponerla de inmediato. El reporte debe confirmarse directamente con la farmacia.
@@ -588,8 +701,8 @@ def construir_html_mvp(
 
         <!-- Tarjeta 4: Concentración U-100 -->
         <div class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs space-y-1">
-          <div class="flex items-center gap-1.5 text-emerald-900 font-extrabold text-xs md:text-sm">
-            <span>💉</span> ¿Qué significa "U-100"?
+          <div class="text-emerald-900 font-extrabold text-xs md:text-sm">
+            ¿Qué significa "U-100"?
           </div>
           <p class="text-slate-600 text-xs leading-relaxed">
             Significa que cada mililitro contiene <strong>100 Unidades Internacionales</strong> de insulina. Es la presentación estándar en Bolivia. Asegúrate de usar siempre jeringas graduadas para U-100.
@@ -598,44 +711,44 @@ def construir_html_mvp(
       </div>
     </section>
 
-    <!-- CALCULADORA DE DOSIS Y PRESUPUESTO MENSUAL DEL JUBILADO (REUBICADA ANTES DEL CATÁLOGO - US-34) -->
-    <section class="card-pastel rounded-2xl p-5 md:p-6 border border-amber-200/90 bg-[#fffdf7] space-y-5" aria-labelledby="sec-calculadora">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-3">
+    <!-- CALCULADORA DE DOSIS Y PRESUPUESTO MENSUAL DEL JUBILADO (FONDO GRIS DIFERENCIADO) -->
+    <section class="card-calculadora rounded-2xl p-5 md:p-6 space-y-5" aria-labelledby="sec-calculadora">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-3">
         <div>
-          <h2 id="sec-calculadora" class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2">
-            <span>🧮</span> Calculadora de Ahorro y Presupuesto Mensual para tu Pensión
+          <h2 id="sec-calculadora" class="text-lg md:text-xl font-extrabold text-slate-900">
+            Calculadora de Ahorro y Presupuesto Mensual para tu Pensión
           </h2>
-          <p class="text-amber-900/80 text-xs md:text-sm mt-0.5">
+          <p class="text-slate-700 text-xs md:text-sm mt-0.5">
             Ingresa la dosis diaria recetada por tu médico para saber cuántos frascos necesitas y cuánto dinero ahorras al mes comprando en la farmacia más económica.
           </p>
         </div>
-        <span class="text-xs font-bold text-amber-800 bg-amber-100/80 px-2.5 py-1 rounded-full border border-amber-200">
+        <span class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-full border border-slate-300 shadow-2xs">
           Herramienta de Ahorro
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
         <div class="space-y-1.5">
-          <label for="inputDosisDiaria" class="block font-bold text-slate-800 text-sm">Dosis diaria habitual:</label>
+          <label for="inputDosisDiaria" class="block font-bold text-slate-900 text-sm">Dosis diaria habitual:</label>
           <div class="flex items-center gap-2">
-            <input type="number" id="inputDosisDiaria" min="1" max="150" value="25" placeholder="Tu dosis" onchange="calcularPresupuesto()" class="w-24 p-2 bg-white border border-amber-300 rounded-xl font-black text-lg text-center text-slate-900 focus-ring">
-            <span class="font-bold text-slate-600 text-xs">UI / día</span>
+            <input type="number" id="inputDosisDiaria" min="1" max="150" value="25" placeholder="Tu dosis" onchange="calcularPresupuesto()" class="w-24 p-2 bg-white border border-slate-400 rounded-xl font-black text-lg text-center text-slate-900 focus-ring">
+            <span class="font-bold text-slate-700 text-xs">UI / día</span>
           </div>
-          <span class="text-[11px] text-slate-500 block">Dosis recetada por tu médico.</span>
+          <span class="text-[11px] text-slate-600 block">Dosis recetada por tu médico.</span>
         </div>
 
         <div class="space-y-1.5">
-          <label for="inputVariabilidadDosis" class="block font-bold text-slate-800 text-sm">Variación habitual:</label>
+          <label for="inputVariabilidadDosis" class="block font-bold text-slate-900 text-sm">Variación habitual:</label>
           <div class="flex items-center gap-2">
-            <input type="number" id="inputVariabilidadDosis" min="0" max="20" value="2" placeholder="± UI" class="w-20 p-2 bg-white border border-amber-300 rounded-xl font-black text-lg text-center text-slate-900 focus-ring">
-            <span class="font-bold text-slate-600 text-xs">± UI/día</span>
+            <input type="number" id="inputVariabilidadDosis" min="0" max="20" value="2" placeholder="± UI" class="w-20 p-2 bg-white border border-slate-400 rounded-xl font-black text-lg text-center text-slate-900 focus-ring">
+            <span class="font-bold text-slate-700 text-xs">± UI/día</span>
           </div>
-          <span class="text-[11px] text-slate-500 block">Si algunos días te inyectas un poco más o menos.</span>
+          <span class="text-[11px] text-slate-600 block">Si algunos días te inyectas un poco más o menos.</span>
         </div>
 
         <div class="space-y-1.5">
-          <label for="selectTipoInsulinaCalc" class="block font-bold text-slate-800 text-sm">Insulina que utilizas:</label>
-          <select id="selectTipoInsulinaCalc" onchange="calcularPresupuesto()" class="w-full p-2 bg-white border border-amber-300 rounded-xl font-bold text-slate-800 text-xs focus-ring">
+          <label for="selectTipoInsulinaCalc" class="block font-bold text-slate-900 text-sm">Insulina que utilizas:</label>
+          <select id="selectTipoInsulinaCalc" onchange="calcularPresupuesto()" class="w-full p-2 bg-white border border-slate-400 rounded-xl font-bold text-slate-900 text-xs focus-ring">
             <option value="Novolin N">Novolin N (NPH 10 ml Vial • 1.000 UI)</option>
             <option value="Novolin R">Novolin R (Regular 10 ml Vial • 1.000 UI)</option>
             <option value="Novolin 70/30">Novolin 70/30 (Mixta 10 ml Vial • 1.000 UI)</option>
@@ -643,41 +756,41 @@ def construir_html_mvp(
             <option value="Basalog">Basalog (Glargina 10 ml Vial • 1.000 UI)</option>
             <option value="Apidra">Apidra (Glulisina 3 ml Pluma • 300 UI)</option>
           </select>
-          <span class="text-[11px] text-slate-500 block">Calcula frascos y ahorro al mes.</span>
+          <span class="text-[11px] text-slate-600 block">Calcula frascos y ahorro al mes.</span>
         </div>
 
-        <div class="bg-white p-3.5 rounded-xl border border-amber-300/80 shadow-2xs space-y-1 text-center md:text-left">
-          <span class="block text-[11px] uppercase font-extrabold text-amber-800 tracking-wider">Gasto Mensual Estimado</span>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-300 shadow-xs space-y-1 text-center md:text-left">
+          <span class="block text-[11px] uppercase font-extrabold text-slate-700 tracking-wider">Gasto Mensual Estimado</span>
           <div class="text-lg md:text-xl font-black text-emerald-800" id="calcResumenAhorro">Calculando ahorro...</div>
           <p class="text-slate-600 text-[11px] leading-tight" id="calcDetalleFrascos">Cálculo de frascos y presupuesto en curso.</p>
         </div>
       </div>
 
       <!-- MÓDULO DE CÁLCULO DE DURACIÓN Y DÍA ÓPTIMO DE COMPRA (US-42) -->
-      <div class="mt-2 pt-3 border-t border-amber-200/80 space-y-3">
+      <div class="mt-2 pt-3 border-t border-slate-300 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm md:text-base font-extrabold text-amber-950 flex items-center gap-1.5">
-              <span>🎲</span> ¿Cuándo se acabará tu frasco y qué día te conviene comprar?
+            <h3 class="text-sm md:text-base font-extrabold text-slate-900">
+              ¿Cuándo se acabará tu frasco y qué día te conviene comprar?
             </h3>
-            <p class="text-xs text-amber-900/80">
+            <p class="text-xs text-slate-700">
               Calcula con exactitud cuántos días te durará la insulina según tu dosis y conoce qué día del mes ir a la farmacia para no hacer filas.
             </p>
           </div>
           <button type="button" id="btnEjecutarMonteCarlo" onclick="ejecutarSimulacionMonteCarloUI()" class="px-4 py-2 bg-[#2d6a4f] text-white font-extrabold text-xs md:text-sm rounded-xl hover:bg-[#1b4332] shadow-xs transition-scale flex items-center gap-1.5">
-            <span>✨ Calcular Duración y Día de Compra</span>
+            <span>Calcular Duración y Día de Compra</span>
           </button>
         </div>
 
         <!-- Panel de Resultados de la Simulación Monte Carlo -->
-        <div id="panelResultadosMonteCarlo" class="hidden p-4 bg-white rounded-xl border border-emerald-300 shadow-xs space-y-3">
+        <div id="panelResultadosMonteCarlo" class="hidden p-4 bg-white rounded-xl border border-slate-300 shadow-xs space-y-3">
           <!-- Inyectado dinámicamente por ejecutarSimulacionMonteCarloUI() -->
         </div>
       </div>
     </section>
 
     <!-- PASO 1: PANEL DE FILTROS RÁPIDOS CON BOTÓN FILTRAR FUNCIONAL Y COHERENTE (US-34) -->
-    <section class="card-pastel rounded-2xl p-5 md:p-6 border border-[#e3eae5] space-y-4" aria-labelledby="sec-filtros">
+    <section id="paso-1-buscar" class="card-pastel rounded-2xl p-5 md:p-6 border border-[#e3eae5] space-y-4 scroll-mt-32" aria-labelledby="sec-filtros">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e9f0eb] pb-3">
         <div>
           <h2 id="sec-filtros" class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
@@ -731,9 +844,8 @@ def construir_html_mvp(
       <!-- Buscador por texto -->
       <div class="space-y-1.5">
         <label for="inputBusqueda" class="block font-bold text-slate-800 text-sm">O escribe el nombre comercial (presiona Enter o el botón para buscar):</label>
-        <div class="relative">
-          <input type="text" id="inputBusqueda" oninput="marcarFiltrosPendientes()" onkeydown="if(event.key==='Enter') aplicarFiltros()" placeholder="Ejemplo: Lantus, Novolin, Basalog, Apidra..." class="w-full p-2.5 pl-10 bg-white border border-[#cbd5e1] rounded-xl font-medium text-slate-800 text-sm focus-ring">
-          <span class="absolute left-3 top-2.5 text-base text-slate-400" aria-hidden="true">🔎</span>
+        <div>
+          <input type="text" id="inputBusqueda" oninput="marcarFiltrosPendientes()" onkeydown="if(event.key==='Enter') aplicarFiltros()" placeholder="Ejemplo: Lantus, Novolin, Basalog, Apidra..." class="w-full p-2.5 px-3.5 bg-white border border-[#cbd5e1] rounded-xl font-medium text-slate-800 text-sm focus-ring">
         </div>
       </div>
 
@@ -752,8 +864,8 @@ def construir_html_mvp(
     <section class="space-y-4" aria-labelledby="sec-catalogo">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="sec-catalogo" class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
-            <span>🏷️</span> Comparativa de Precios entre las 3 Cadenas
+          <h2 id="sec-catalogo" class="text-lg md:text-xl font-black text-slate-900">
+            Comparativa de Precios entre las 3 Cadenas
           </h2>
           <p class="text-slate-600 text-xs md:text-sm" id="lblResultadosConteo">
             Mostrando {resumen['total_medicamentos']} medicamentos. Cada tarjeta lista los precios de Farmacorp, Chávez y Telchi.
@@ -822,9 +934,9 @@ def construir_html_mvp(
     </section>
 
     <!-- CONSEJOS PRÁCTICOS PARA EL ADULTO MAYOR EN PALETA PASTEL DE FARMACIA -->
-    <section class="card-pastel rounded-2xl p-5 md:p-6 border border-emerald-200/90 bg-[#f4f9f5] space-y-2.5">
-      <h3 class="text-base md:text-lg font-extrabold text-[#1b4332] flex items-center gap-2">
-        <span>💡</span> Consejos Importantes para el Jubilado y su Familia
+    <section class="rounded-2xl p-5 md:p-6 border border-emerald-200/90 bg-[#f4f9f5] shadow-xs space-y-2.5">
+      <h3 class="text-base md:text-lg font-extrabold text-[#1b4332]">
+        Consejos Importantes para el Jubilado y su Familia
       </h3>
       <ul class="list-disc list-inside space-y-1.5 text-slate-700 text-xs md:text-sm font-medium leading-relaxed">
         <li><strong>Conserva la cadena de frío:</strong> Al retirar tu insulina en la farmacia, llévala siempre en bolsa térmica o con un gel refrigerante sin congelar directamente el frasco.</li>
@@ -849,85 +961,6 @@ def construir_html_mvp(
     </div>
   </footer>
 
-  <!-- ========================================================================= -->
-  <!-- WIDGET FLOTANTE DEL CHATBOT CIUDADANO Y PUENTE WHATSAPP (US-39 / SCRUM-54) -->
-  <!-- ========================================================================= -->
-  <div id="contenedorChatbotFlotante" class="fixed bottom-4 right-4 z-50 flex flex-col items-end print:hidden">
-    <!-- Ventana Modal del Chatbot (oculta por defecto) -->
-    <div id="modalChatbot" class="hidden mb-3 w-[92vw] sm:w-[410px] max-h-[82vh] bg-white rounded-2xl shadow-2xl border border-emerald-300 flex flex-col overflow-hidden animate-fadeIn" role="dialog" aria-modal="true" aria-labelledby="chatHeaderTitle">
-      
-      <!-- Encabezado con Estética Amigable Senior y WhatsApp -->
-      <div class="bg-[#1b4332] text-white p-3.5 flex items-center justify-between border-b border-[#2d6a4f]">
-        <div class="flex items-center gap-2.5">
-          <div class="relative">
-            <div class="w-10 h-10 rounded-full bg-emerald-100 text-[#1b4332] flex items-center justify-center font-extrabold text-xl shadow-xs" aria-hidden="true">
-              🩺
-            </div>
-            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#1b4332] rounded-full" title="En línea"></span>
-          </div>
-          <div>
-            <h2 id="chatHeaderTitle" class="font-extrabold text-sm md:text-base leading-tight">Asistente de Insulina</h2>
-            <p class="text-emerald-100/90 text-xs font-medium">Santa Cruz • Farmacorp, Chávez y Telchi</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1">
-          <button id="btnAudioChatHeader" onclick="leerUltimoMensajeBot()" class="p-1.5 text-emerald-100 hover:text-white hover:bg-[#2d6a4f] rounded-lg transition-colors focus-ring" title="Escuchar último mensaje en voz alta" aria-label="Escuchar respuesta en voz alta">
-            🔊
-          </button>
-          <button id="btnDetenerChatHeader" onclick="detenerAudio()" class="p-1.5 text-rose-200 hover:text-white hover:bg-rose-700/80 rounded-lg transition-colors focus-ring" title="Detener audio inmediatamente" aria-label="Detener audio">
-            ⏹️
-          </button>
-          <button id="btnCerrarChatbot" onclick="toggleChatbot(false)" class="p-1.5 text-emerald-100 hover:text-white hover:bg-[#2d6a4f] rounded-lg transition-colors focus-ring" title="Cerrar ventana del asistente" aria-label="Cerrar chat">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Píldoras de Consulta Rápida (Senior-Friendly: sin necesidad de escribir) -->
-      <div class="bg-[#f0f7f2] border-b border-emerald-100 px-3 py-2">
-        <p class="text-[11px] font-bold text-emerald-950 uppercase tracking-wider mb-1">Preguntas Frecuentes:</p>
-        <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
-          <button type="button" onclick="enviarPreguntaRapida('🎲 ¿Cuándo me conviene comprar para evitar quiebre de stock?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
-            🎲 Cuándo comprar
-          </button>
-          <button type="button" onclick="enviarPreguntaRapida('¿Dónde está más barata la Lantus?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
-            💰 ¿Lantus más barata?
-          </button>
-          <button type="button" onclick="enviarPreguntaRapida('¿Hay stock seguro de Novolin N?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
-            🚦 ¿Stock de Novolin N?
-          </button>
-          <button type="button" onclick="enviarPreguntaRapida('Farmacias en el 2do anillo')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
-            📍 2do Anillo
-          </button>
-          <button type="button" onclick="enviarPreguntaRapida('Uso 30 UI al día, ¿cuánto gasto al mes?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
-            🧮 Gasto 30 UI/día
-          </button>
-        </div>
-      </div>
-
-      <!-- Área de Conversación (Historial de Mensajes) -->
-      <div id="chatMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto max-h-[380px] bg-[#f7faf8] text-xs md:text-sm">
-        <!-- Renderizado dinámico de mensajes -->
-      </div>
-
-      <!-- Barra de Entrada de Texto y Envío -->
-      <form id="formChatbot" onsubmit="enviarMensajeUsuario(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
-        <input id="inputMensajeChat" type="text" placeholder="Escribe tu consulta aquí..." autocomplete="off" class="flex-1 px-3 py-2 text-xs md:text-sm border border-slate-300 rounded-xl focus:border-[#2d6a4f] focus-ring text-slate-800" aria-label="Escribe tu consulta sobre insulina" />
-        <button type="submit" id="btnEnviarMensaje" class="px-3.5 py-2 bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-bold rounded-xl transition-scale shadow-xs flex items-center gap-1 focus-ring" title="Enviar consulta">
-          <span>Enviar</span>
-          <span aria-hidden="true">➤</span>
-        </button>
-      </form>
-    </div>
-
-    <!-- Botón Principal Flotante para Abrir / Cerrar el Chatbot -->
-    <button id="btnToggleChatbot" onclick="toggleChatbot()" class="bg-[#1b4332] hover:bg-[#2d6a4f] text-white px-4 py-3 rounded-full shadow-xl border-2 border-emerald-300 flex items-center gap-2.5 transition-all transform hover:scale-105 focus-ring" aria-label="Abrir asistente de consulta" aria-expanded="false">
-      <span class="text-2xl" aria-hidden="true">💬</span>
-      <span class="font-extrabold text-xs md:text-sm tracking-tight text-white">¿Preguntas sobre Insulina?</span>
-      <span id="badgeChatbotNotif" class="bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">En vivo</span>
-    </button>
-  </div>
-
   <!-- DATOS REALES EMBEBIDOS Y LÓGICA INTERACTIVA -->
   <script>
     // Inyección de datos reales compilados
@@ -946,6 +979,21 @@ def construir_html_mvp(
       if (lblScale) {{
         lblScale.textContent = Math.round(escalaFuenteActual * 100) + '%';
       }}
+    }}
+
+    // 1.b BOTÓN DE ACCIÓN "BUSCAR YA" -> BAJA DIRECTAMENTE AL PASO 1
+    function irAPasoUno(e) {{
+      if (e) e.preventDefault();
+      const target = document.getElementById('paso-1-buscar');
+      const header = document.getElementById('siteHeader');
+      if (!target) return;
+      const offset = (header ? header.offsetHeight : 140) + 16;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({{ top: Math.max(0, y), behavior: 'smooth' }});
+      setTimeout(() => {{
+        const input = document.getElementById('inputBusqueda');
+        if (input) input.focus({{ preventScroll: true }});
+      }}, 450);
     }}
 
     // 2. TOGGLE Y VISIBILIDAD DEL GLOSARIO COMPACTO (US-34)
@@ -1418,12 +1466,9 @@ def construir_html_mvp(
       panel.classList.remove('hidden');
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-2.5">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">📋</span>
-            <div>
-              <h4 class="font-black text-[#1b4332] text-sm md:text-base">Tu Plan de Duración y Compra Tranquila</h4>
-              <span class="text-[11px] text-slate-500">Cálculo personalizado considerando pequeñas variaciones en tus aplicaciones diarias</span>
-            </div>
+          <div>
+            <h4 class="font-black text-[#1b4332] text-sm md:text-base">Tu Plan de Duración y Compra Tranquila</h4>
+            <span class="text-[11px] text-slate-500">Cálculo personalizado considerando pequeñas variaciones en tus aplicaciones diarias</span>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="leerTextoVoz('${{encodeURIComponent(textoVoz)}}')" class="px-2.5 py-1 rounded-lg bg-[#ebf7ee] hover:bg-[#d8f0de] text-[#1b4332] text-xs font-bold border border-[#c3e6cb] flex items-center gap-1 transition-colors" title="Escuchar recomendación de compra en voz alta">
@@ -1437,21 +1482,21 @@ def construir_html_mvp(
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           <div class="p-3 rounded-xl bg-[#f0f9f3] border border-[#bfe5cd]">
-            <span class="text-[11px] font-bold uppercase text-[#1b5e20] block">🗓️ ¿Cuánto te durará tu frasco?</span>
+            <span class="text-[11px] font-bold uppercase text-[#1b5e20] block">¿Cuánto te durará tu frasco?</span>
             <span class="text-xl font-black text-[#1b4332]">${{media.toFixed(0)}} días aprox.</span>
             <span class="text-xs text-slate-700 block mt-0.5">Te durará con tranquilidad entre <strong>${{icInf.toFixed(0)}} y ${{icSup.toFixed(0)}} días</strong>.</span>
             <span class="text-[11px] text-slate-500 block mt-1">Incluso si tienes días donde te aplicas un poco más, te alcanza al menos ${{p5}} días.</span>
           </div>
 
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-[11px] font-bold uppercase text-amber-900 block">🔔 Cuándo buscar tu siguiente frasco:</span>
+            <span class="text-[11px] font-bold uppercase text-amber-900 block">Cuándo buscar tu siguiente frasco:</span>
             <span class="text-xl font-black text-amber-950">Alrededor del día ${{diaAlerta}} de uso</span>
             <span class="text-xs text-amber-900 block mt-0.5">Cuando te queden unas <strong>${{puntoReordenUI.toFixed(0)}} unidades de reserva</strong>.</span>
             <span class="text-[11px] text-amber-800 block mt-1">Tendrás ${{diasSeguridad}} días de colchón para comprar con calma y sin apuros.</span>
           </div>
 
           <div class="p-3 rounded-xl bg-[#ecfeff] border border-[#a5f3fc]">
-            <span class="text-[11px] font-bold uppercase text-cyan-900 block">🛒 Mejor día del mes para ir a comprar:</span>
+            <span class="text-[11px] font-bold uppercase text-cyan-900 block">Mejor día del mes para ir a comprar:</span>
             <span class="text-xl font-black text-cyan-950">Día ${{diaOptimo}} de cada mes</span>
             <span class="text-xs text-cyan-900 block mt-0.5">Evitas las colas largas del cobro de pensión en el Banco Unión (días 1 al 5).</span>
             <span class="text-[11px] text-cyan-800 block mt-1">Opción más económica hoy: <strong>${{med.mejor_cadena}}</strong> (Bs ${{med.mejor_precio_bs.toFixed(2)}}).</span>
@@ -1459,7 +1504,7 @@ def construir_html_mvp(
         </div>
 
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 leading-relaxed">
-          💡 <strong>Consejo para tu tranquilidad:</strong> Con tu dosis de ${{dosis}} unidades al día, tu frasco de <strong>${{med.marca}}</strong> (${{capacidadUI}} UI) te brindará cobertura tranquila para más de un mes. Te aconsejamos comprar tu siguiente frasco alrededor del <strong>día ${{diaOptimo}} del mes</strong> en <strong>${{med.mejor_cadena}}</strong> para pagar el precio más económico (<strong>Bs ${{med.mejor_precio_bs.toFixed(2)}}</strong>, ahorrando hasta Bs ${{med.ahorro_max_bs.toFixed(2)}}) y evitar el cansancio y las colas de los primeros días de cobro de jubilaciones.
+          <strong>Consejo para tu tranquilidad:</strong> Con tu dosis de ${{dosis}} unidades al día, tu frasco de <strong>${{med.marca}}</strong> (${{capacidadUI}} UI) te brindará cobertura tranquila para más de un mes. Te aconsejamos comprar tu siguiente frasco alrededor del <strong>día ${{diaOptimo}} del mes</strong> en <strong>${{med.mejor_cadena}}</strong> para pagar el precio más económico (<strong>Bs ${{med.mejor_precio_bs.toFixed(2)}}</strong>, ahorrando hasta Bs ${{med.ahorro_max_bs.toFixed(2)}}) y evitar el cansancio y las colas de los primeros días de cobro de jubilaciones.
         </div>
       `;
     }}
@@ -1494,11 +1539,12 @@ def construir_html_mvp(
       }} else {{
         modal.classList.add('hidden');
         btn.setAttribute('aria-expanded', 'false');
+        detenerDictadoVoz();
       }}
     }}
 
     function iniciarChatbot() {{
-      const saludo = `¡Hola! Con mucho gusto le ayudo. 🩺\n\nSoy su **Asistente de Insulina para Santa Cruz de la Sierra**. Le puedo orientar de forma sencilla en:\n• 💰 **Comparación de precios:** Cuál farmacia la tiene más económica (Farmacorp, Chávez o Telchi).\n• 🚦 **Disponibilidad:** Si hay stock seguro o si conviene comprar con anticipación.\n• 🎲 **Duración y compra:** Cuándo se acabará su frasco y qué día del mes le conviene comprar para evitar filas.\n• 📍 **Sucursales por anillo:** Direcciones cercanas del 1er al 8vo anillo o centro.\n• 🧮 **Presupuesto mensual:** Frascos y ahorro estimado según su dosis diaria.\n\nPuede pulsar una pregunta rápida arriba o escribir su consulta directamente.`;
+      const saludo = `¡Hola! Con mucho gusto le ayudo.\n\nSoy su **Asistente de Insulina para Santa Cruz de la Sierra**. Le puedo orientar de forma sencilla en:\n• 💰 **Comparación de precios:** Cuál farmacia la tiene más económica (Farmacorp, Chávez o Telchi).\n• 🚦 **Disponibilidad:** Si hay stock seguro o si conviene comprar con anticipación.\n• **Duración y compra:** Cuándo se acabará su frasco y qué día del mes le conviene comprar para evitar filas.\n• 📍 **Sucursales por anillo:** Direcciones cercanas del 1er al 8vo anillo o centro.\n• **Presupuesto mensual:** Frascos y ahorro estimado según su dosis diaria.\n\nPuede pulsar una pregunta rápida arriba o escribir su consulta directamente.`;
       agregarMensajeChat('bot', saludo);
     }}
 
@@ -1538,7 +1584,7 @@ def construir_html_mvp(
         const waText = encodeURIComponent(`Hola, te comparto esta información de insulina en Santa Cruz de la Sierra:\n\n${{texto.replace(/[*#]/g, '')}}\n\nConsulta en: https://data-industry.github.io/Desarollo-Proyecto/`);
         acciones.innerHTML = `
           <a href="https://api.whatsapp.com/send?text=${{waText}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#1b4332] bg-[#ebf7ee] hover:bg-[#d8f0de] px-2 py-0.5 rounded-md font-bold border border-[#c3e6cb] transition-colors" title="Compartir este reporte con un familiar por WhatsApp">
-            <span>📱 Enviar a WhatsApp</span>
+            <span>Enviar a WhatsApp</span>
           </a>
           <button type="button" onclick="leerTextoVoz('${{encodeURIComponent(texto.replace(/[*#]/g, ''))}}')" class="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded-md font-medium border border-slate-200 transition-colors" title="Escuchar este mensaje">
             <span>🔊 Escuchar</span>
@@ -1569,7 +1615,7 @@ def construir_html_mvp(
       // 1. Desvío ético prioritario de consultas médicas o prescripción
       if (/(cuanta dosis|que dosis|dosis me pongo|dosis me debo poner|dosis tomar|dosis usar|cuanto me inyecto|como inyectarme|recetame|recetar|prescribir|cambiar de insulina|cambiar mi|puedo cambiar|puedo sustituir|sustituir|glucosa alta|azucar alta|hiperglucemia|hipoglucemia|sintomas|efectos secundarios|curar)/.test(norm)) {{
         return {{
-          texto: `⚠️ **Aviso de Salud Importante:**\n\nComo asistente de precios y farmacias, **no puedo indicar dosis, recetar medicamentos ni sugerir cambios de insulina**.\n\nSu dosis y tipo de insulina deben ser indicados únicamente por su médico de cabecera o especialista endocrinólogo. Por favor consulte con su centro de salud antes de modificar su tratamiento. 🩺\n\nSi ya conoce la marca prescrita (por ejemplo: Lantus, Novolin N o Basalog), con gusto le informo dónde encontrarla al mejor precio.`
+          texto: `⚠️ **Aviso de Salud Importante:**\n\nComo asistente de precios y farmacias, **no puedo indicar dosis, recetar medicamentos ni sugerir cambios de insulina**.\n\nSu dosis y tipo de insulina deben ser indicados únicamente por su médico de cabecera o especialista endocrinólogo. Por favor consulte con su centro de salud antes de modificar su tratamiento.\n\nSi ya conoce la marca prescrita (por ejemplo: Lantus, Novolin N o Basalog), con gusto le informo dónde encontrarla al mejor precio.`
         }};
       }}
 
@@ -1581,14 +1627,14 @@ def construir_html_mvp(
         const dosis = matchD ? parseFloat(matchD[1]) : 25;
         const durAprox = Math.round(cap / dosis);
         const diaOptimo = durAprox <= 20 ? 12 : 22;
-        let r = `🎲 **Cálculo de Duración y Día de Compra (${{med.marca}}):**\n\n`;
+        let r = `**Cálculo de Duración y Día de Compra (${{med.marca}}):**\n\n`;
         r += `• **Con tu dosis de:** ${{dosis}} unidades al día.\n`;
         r += `• **Duración estimada:** Tu frasco de ${{cap}} unidades te durará aproximadamente **${{durAprox}} días**.\n`;
-        r += `• 🎯 **Cuándo ir a comprar:** Te conviene comprar tu siguiente frasco alrededor del **Día ${{diaOptimo}} del mes**.\n`;
-        r += `• 💡 **¿Por qué este día?** Porque evitas las filas largas del cobro de pensión en el Banco Unión (días 1 al 5) y no te arriesgas a que la farmacia se quede sin stock a fin de mes.\n`;
-        r += `• 🏷️ **Dónde te sale más barato:** En **${{med.mejor_cadena}}** a **Bs ${{med.mejor_precio_bs.toFixed(2)}}**`;
+        r += `• **Cuándo ir a comprar:** Te conviene comprar tu siguiente frasco alrededor del **Día ${{diaOptimo}} del mes**.\n`;
+        r += `• **¿Por qué este día?** Porque evitas las filas largas del cobro de pensión en el Banco Unión (días 1 al 5) y no te arriesgas a que la farmacia se quede sin stock a fin de mes.\n`;
+        r += `• 💰 **Dónde te sale más barato:** En **${{med.mejor_cadena}}** a **Bs ${{med.mejor_precio_bs.toFixed(2)}}**`;
         if (med.ahorro_max_bs > 0) {{
-          r += ` (¡Ahorras Bs ${{med.ahorro_max_bs.toFixed(2)}} frente a la más cara!)`;
+          r += ` (Ahorras Bs ${{med.ahorro_max_bs.toFixed(2)}} frente a la más cara)`;
         }}
         r += `.\n\n⚠️ *Consulte siempre a su médico antes de variar su tratamiento.*`;
         return {{ texto: r }};
@@ -1608,9 +1654,9 @@ def construir_html_mvp(
         const gastoMin = (pMin * frascos).toFixed(2);
         const ahorro = ((pMax - pMin) * frascos).toFixed(2);
 
-        let r = `🧮 **Presupuesto Mensual Estimado (${{med.marca}}):**\n\n• **Dosis diaria:** ${{dosis}} UI/día (${{dosisMes}} UI en 30 días).\n• **Presentación:** Necesita **${{frascos}} unidad(es)** de ${{volumenFrasco}} UI.\n• 💰 **Gasto mensual:** Bs ${{gastoMin}} en ${{med.mejor_cadena}} (la farmacia más económica).`;
+        let r = `**Presupuesto Mensual Estimado (${{med.marca}}):**\n\n• **Dosis diaria:** ${{dosis}} UI/día (${{dosisMes}} UI en 30 días).\n• **Presentación:** Necesita **${{frascos}} unidad(es)** de ${{volumenFrasco}} UI.\n• 💰 **Gasto mensual:** Bs ${{gastoMin}} en ${{med.mejor_cadena}} (la farmacia más económica).`;
         if (parseFloat(ahorro) > 0) {{
-          r += `\n• 🎉 **¡Ahorro potencial de Bs ${{ahorro}} al mes** frente a la farmacia más cara!`;
+          r += `\n• **Ahorro potencial de Bs ${{ahorro}} al mes** frente a la farmacia más cara.`;
         }}
         r += `\n\n⚠️ *Este es un cálculo económico orientativo. Use únicamente la dosis prescrita por su médico.*`;
         return {{ texto: r }};
@@ -1633,7 +1679,7 @@ def construir_html_mvp(
         sucs.slice(0, 4).forEach(s => {{
           r += `\n• **${{s.farmacia}} - ${{s.nombre}}** (${{s.anillo_etiqueta}}):\n  Dirección: ${{s.direccion}}`;
         }});
-        r += `\n\n💡 *Consejo:* Le sugerimos llamar a la sucursal para confirmar disponibilidad antes de trasladarse.`;
+        r += `\n\n*Consejo:* Le sugerimos llamar a la sucursal para confirmar disponibilidad antes de trasladarse.`;
         return {{ texto: r }};
       }}
 
@@ -1647,7 +1693,7 @@ def construir_html_mvp(
       }}
 
       if (med) {{
-        let r = `🩺 **${{med.marca}}** (${{med.formato_presentacion}} • ${{med.principio_activo}}):\n\n`;
+        let r = `**${{med.marca}}** (${{med.formato}} • ${{med.principio_activo}}):\n\n`;
         r += `🚦 **Disponibilidad Observada:** ${{med.etiqueta_semaforo}}.\n`;
         r += `\n💵 **Precios Comparativos en Santa Cruz:**\n`;
 
@@ -1660,18 +1706,18 @@ def construir_html_mvp(
         }});
 
         if (med.ahorro_max_bs > 0) {{
-          r += `\n💡 **Opción más económica:** **${{med.mejor_cadena}}** a **Bs ${{med.mejor_precio_bs.toFixed(2)}}** (¡Ahorras Bs ${{med.ahorro_max_bs.toFixed(2)}} frente a la más cara!).\n`;
+          r += `\n**Opción más económica:** **${{med.mejor_cadena}}** a **Bs ${{med.mejor_precio_bs.toFixed(2)}}** (Ahorras Bs ${{med.ahorro_max_bs.toFixed(2)}} frente a la más cara).\n`;
         }} else {{
-          r += `\n💡 **Precio de referencia:** **Bs ${{med.mejor_precio_bs.toFixed(2)}}** en **${{med.mejor_cadena}}**.\n`;
+          r += `\n**Precio de referencia:** **Bs ${{med.mejor_precio_bs.toFixed(2)}}** en **${{med.mejor_cadena}}**.\n`;
         }}
 
-        r += `\n🗓️ *Consejo para jubilados:* Si cobra su renta a fin de mes en el Banco Unión, compre con 3 a 5 días de anticipación para evitar filas y asegurar su medicamento.`;
+        r += `\n*Consejo para jubilados:* Si cobra su renta a fin de mes en el Banco Unión, compre con 3 a 5 días de anticipación para evitar filas y asegurar su medicamento.`;
         return {{ texto: r }};
       }}
 
       // 5. Saludo o Ayuda General
       return {{
-        texto: `No identifiqué una marca específica en su mensaje.\n\nLe sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin N**, **Novolin R**, **Basalog** o **Apidra**), consultar por farmacias en un anillo (ej. *'farmacias en el 2do anillo'*), o calcular su presupuesto (ej. *'gasto con 30 UI al día'*). 🩺`
+        texto: `No identifiqué una marca específica en su mensaje.\n\nLe sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin N**, **Novolin R**, **Basalog** o **Apidra**), consultar por farmacias en un anillo (ej. *'farmacias en el 2do anillo'*), o calcular su presupuesto (ej. *'gasto con 30 UI al día'*).`
       }};
     }}
 
@@ -1689,6 +1735,135 @@ def construir_html_mvp(
         const resp = procesarConsultaChatbot(txt);
         agregarMensajeChat('bot', resp.texto);
       }}, 160);
+    }}
+
+    // 10.b ENTRADA POR VOZ (MICRÓFONO) EN EL CHATBOT PARA ADULTOS MAYORES
+    let reconocimientoVoz = null;
+    let escuchandoVoz = false;
+    let yaEnviadoPorVoz = false;
+
+    function actualizarUIVoz(activo, mensajeEstado) {{
+      const btn = document.getElementById('btnVozChat');
+      const barra = document.getElementById('estadoVozChat');
+      const txtEstado = document.getElementById('textoEstadoVozChat');
+      if (!btn || !barra) return;
+
+      if (activo) {{
+        btn.classList.remove('bg-emerald-50', 'hover:bg-emerald-100', 'text-[#1b4332]', 'border-emerald-300');
+        btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'text-white', 'border-rose-700', 'animate-pulse');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.title = 'Detener grabación de voz';
+        barra.classList.remove('hidden');
+        if (txtEstado && mensajeEstado) txtEstado.textContent = mensajeEstado;
+      }} else {{
+        btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'text-white', 'border-rose-700', 'animate-pulse');
+        btn.classList.add('bg-emerald-50', 'hover:bg-emerald-100', 'text-[#1b4332]', 'border-emerald-300');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.title = 'Mandar consulta por voz (micrófono)';
+        barra.classList.add('hidden');
+      }}
+    }}
+
+    function detenerDictadoVoz() {{
+      if (reconocimientoVoz && escuchandoVoz) {{
+        try {{ reconocimientoVoz.stop(); }} catch (e) {{}}
+      }}
+      escuchandoVoz = false;
+      actualizarUIVoz(false);
+    }}
+
+    function alternarDictadoVoz() {{
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognitionAPI) {{
+        agregarMensajeChat('bot', 'Tu navegador actual no soporta el dictado por voz. Para hablarle al asistente, ábrelo desde **Google Chrome, Microsoft Edge o Safari**.');
+        return;
+      }}
+
+      if (escuchandoVoz) {{
+        detenerDictadoVoz();
+        return;
+      }}
+
+      if (window.location.protocol === 'file:') {{
+        agregarMensajeChat('bot', 'El micrófono está bloqueado por seguridad cuando abres el archivo local (`file://`). **Súbelo a GitHub Pages (HTTPS)** o ábrelo en `http://localhost` y el micrófono funcionará automáticamente.');
+        return;
+      }}
+
+      // Detener cualquier lectura en voz alta para no interferir con el micrófono
+      detenerAudio();
+
+      try {{
+        reconocimientoVoz = new SpeechRecognitionAPI();
+        reconocimientoVoz.lang = 'es-ES';
+        reconocimientoVoz.interimResults = true;
+        reconocimientoVoz.continuous = false;
+        reconocimientoVoz.maxAlternatives = 1;
+
+        let textoFinal = '';
+        yaEnviadoPorVoz = false;
+        actualizarUIVoz(true, 'Activando micrófono...');
+
+        reconocimientoVoz.onstart = () => {{
+          escuchandoVoz = true;
+          actualizarUIVoz(true, 'Escuchando... habla tu consulta ahora');
+        }};
+
+        reconocimientoVoz.onresult = (event) => {{
+          let interino = '';
+          let acumuladoFinal = '';
+          for (let i = 0; i < event.results.length; i++) {{
+            const trans = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {{
+              acumuladoFinal += trans + ' ';
+            }} else {{
+              interino += trans;
+            }}
+          }}
+          textoFinal = acumuladoFinal.trim();
+          const input = document.getElementById('inputMensajeChat');
+          if (input) {{
+            input.value = (textoFinal || interino).trim();
+          }}
+          if (textoFinal && !yaEnviadoPorVoz) {{
+            yaEnviadoPorVoz = true;
+            try {{ reconocimientoVoz.stop(); }} catch (e) {{}}
+            enviarMensajeUsuario();
+          }}
+        }};
+
+        reconocimientoVoz.onerror = (event) => {{
+          escuchandoVoz = false;
+          actualizarUIVoz(false);
+          if (event.error === 'aborted') return;
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {{
+            agregarMensajeChat('bot', 'No se permitió el acceso al micrófono. Activa el permiso del micrófono en la barra de direcciones de tu navegador e intenta nuevamente.');
+          }} else if (event.error === 'audio-capture') {{
+            agregarMensajeChat('bot', 'No se detectó ningún micrófono disponible en este dispositivo.');
+          }} else if (event.error === 'network') {{
+            agregarMensajeChat('bot', 'El reconocimiento de voz requiere conexión a internet y abrir la web desde HTTPS (GitHub Pages) o localhost.');
+          }} else if (event.error === 'no-speech') {{
+            agregarMensajeChat('bot', 'No escuché ninguna voz. Presiona el micrófono nuevamente y habla cerca del dispositivo.');
+          }} else {{
+            agregarMensajeChat('bot', `No se pudo completar el dictado por voz (${{event.error}}). Puedes escribir tu consulta o tocar una pregunta frecuente arriba.`);
+          }}
+        }};
+
+        reconocimientoVoz.onend = () => {{
+          escuchandoVoz = false;
+          actualizarUIVoz(false);
+          const input = document.getElementById('inputMensajeChat');
+          if (!yaEnviadoPorVoz && input && input.value.trim()) {{
+            yaEnviadoPorVoz = true;
+            enviarMensajeUsuario();
+          }}
+        }};
+
+        reconocimientoVoz.start();
+      }} catch (err) {{
+        escuchandoVoz = false;
+        actualizarUIVoz(false);
+        agregarMensajeChat('bot', 'No se pudo iniciar el micrófono en este momento. Puedes escribir tu consulta o tocar una pregunta frecuente arriba.');
+      }}
     }}
 
     // 11. INICIALIZACIÓN
