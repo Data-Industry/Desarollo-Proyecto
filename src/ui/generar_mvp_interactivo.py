@@ -14,6 +14,7 @@ Versión 3.1 (Refinamiento Ergonómico y Estética Farmacéutica Pastel):
 from __future__ import annotations
 
 from datetime import datetime
+import base64
 import json
 import logging
 from pathlib import Path
@@ -35,6 +36,7 @@ ROOT_INDEX_HTML = PROJECT_DIR / "index.html"
 UI_HTML = SRC_UI_DIR / "mvp_comparador_jubilados.html"
 DOCS_HTML = DOCS_DIR / "mvp_jubilados_comparador.html"
 DOCS_INDEX_HTML = DOCS_DIR / "index.html"
+LOGO_PATH = SRC_UI_DIR / "assets" / "glucoguia_logo.png"
 ARTIFACT_HTML = Path(
     r"C:\Users\USUARIO\.gemini\antigravity\brain\ccf30eb7-9b28-48ca-8301-f6996c594ed6\mvp_jubilados_comparador.html"
 )
@@ -340,14 +342,20 @@ def construir_html_mvp(
     except Exception:
         texto_fecha_corte = "24 de noviembre de 2026"
 
+    logo_data_uri = ""
+    if LOGO_PATH.exists():
+        logo_b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
+        logo_data_uri = f"data:image/png;base64,{logo_b64}"
+
     return f"""<!DOCTYPE html>
 <html lang="es" class="scroll-smooth" style="font-size: 16px;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistente de Insulina para Jubilados - Santa Cruz de la Sierra</title>
-  <meta name="description" content="Comparador interactivo de precios, disponibilidad observada y riesgo predictivo de insulina en Santa Cruz de la Sierra (Farmacorp, Chávez, Telchi).">
-  <meta property="og:title" content="Asistente de Insulina para Jubilados - Santa Cruz de la Sierra">
+  <title>GlucoGuía - Comparador de Insulina para Jubilados</title>
+  <link rel="icon" type="image/png" href="{logo_data_uri}">
+  <meta name="description" content="GlucoGuía: comparador interactivo de precios, disponibilidad observada y riesgo predictivo de insulina en Santa Cruz de la Sierra (Farmacorp, Chávez, Telchi).">
+  <meta property="og:title" content="GlucoGuía - Comparador de Insulina para Jubilados">
   <meta property="og:description" content="Compara precios entre farmacias, calcula tu presupuesto mensual y consulta por separado disponibilidad observada y riesgo predictivo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://data-industry.github.io/Desarollo-Proyecto/">
@@ -439,10 +447,10 @@ def construir_html_mvp(
       <!-- COLUMNA IZQUIERDA: TÍTULO + CONTROLES DE LETRA + CONTROLES DE AUDIO (TODO DENTRO DE LA FRANJA VERDE) -->
       <div class="flex flex-col gap-2.5 flex-1">
         <div class="flex items-center gap-3">
-          <span class="text-3xl shrink-0" aria-hidden="true">🩺</span>
+          <img src="{logo_data_uri}" alt="Logo GlucoGuía" class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-[#f7faf8] p-1 shadow-sm object-contain shrink-0">
           <div>
-            <h1 class="text-xl md:text-2xl font-black tracking-tight text-white leading-tight">Comparador de Insulina para Jubilados</h1>
-            <p class="text-emerald-100/90 text-xs md:text-sm font-medium mt-0.5">Santa Cruz de la Sierra • Precios publicados por Farmacorp, Chávez y Telchi</p>
+            <h1 class="text-xl md:text-2xl font-black tracking-tight text-white leading-tight">GlucoGuía</h1>
+            <p class="text-emerald-100/90 text-xs md:text-sm font-medium mt-0.5">Comparador de Insulina para Jubilados</p>
           </div>
         </div>
 
@@ -494,14 +502,12 @@ def construir_html_mvp(
           <!-- Encabezado con Estética Amigable Senior y WhatsApp -->
           <div class="bg-[#1b4332] text-white p-3.5 flex items-center justify-between border-b border-[#2d6a4f] shrink-0">
             <div class="flex items-center gap-2.5">
-              <div class="relative">
-                <div class="w-10 h-10 rounded-full bg-emerald-100 text-[#1b4332] flex items-center justify-center font-extrabold text-xl shadow-xs" aria-hidden="true">
-                  🩺
-                </div>
+              <div class="relative shrink-0">
+                <img src="{logo_data_uri}" alt="GlucoGuía" class="w-10 h-10 rounded-full bg-[#f7faf8] p-0.5 object-contain shadow-xs">
                 <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#1b4332] rounded-full" title="En línea"></span>
               </div>
               <div>
-                <h2 id="chatHeaderTitle" class="font-extrabold text-sm md:text-base leading-tight">Asistente de Insulina</h2>
+                <h2 id="chatHeaderTitle" class="font-extrabold text-sm md:text-base leading-tight">Asistente GlucoGuía</h2>
                 <p class="text-emerald-100/90 text-xs font-medium">Santa Cruz • Farmacorp, Chávez y Telchi</p>
               </div>
             </div>
