@@ -146,11 +146,11 @@
           <span id="badgeChatbotNotif" class="bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">En vivo</span>
         </button>
 
-        <!-- Ventana Modal del Chatbot (se despliega hacia abajo desde la parte superior derecha) -->
-        <div id="modalChatbot" class="hidden absolute right-0 top-full mt-2 w-[92vw] sm:w-[410px] max-h-[75vh] bg-white text-slate-800 rounded-2xl shadow-2xl border border-emerald-300 flex flex-col overflow-hidden animate-fadeIn z-50" role="dialog" aria-modal="true" aria-labelledby="chatHeaderTitle">
+        <!-- Ventana Modal del Chatbot (en móvil ocupa la pantalla limpiamente sin cortarse; en PC se despliega abajo a la derecha) -->
+        <div id="modalChatbot" class="hidden fixed inset-x-3 bottom-3 top-auto max-h-[82dvh] sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[410px] sm:max-h-[calc(100vh-175px)] bg-white text-slate-800 rounded-2xl shadow-2xl border border-emerald-300 flex flex-col overflow-hidden animate-fadeIn z-[60]" role="dialog" aria-modal="true" aria-labelledby="chatHeaderTitle">
           
           <!-- Encabezado con Estética Amigable Senior y WhatsApp -->
-          <div class="bg-[#1b4332] text-white p-3.5 flex items-center justify-between border-b border-[#2d6a4f]">
+          <div class="bg-[#1b4332] text-white p-3.5 flex items-center justify-between border-b border-[#2d6a4f] shrink-0">
             <div class="flex items-center gap-2.5">
               <div class="relative">
                 <div class="w-10 h-10 rounded-full bg-emerald-100 text-[#1b4332] flex items-center justify-center font-extrabold text-xl shadow-xs" aria-hidden="true">
@@ -177,7 +177,7 @@
           </div>
 
           <!-- Píldoras de Consulta Rápida (Senior-Friendly: sin necesidad de escribir) -->
-          <div class="bg-[#f0f7f2] border-b border-emerald-100 px-3 py-2">
+          <div class="bg-[#f0f7f2] border-b border-emerald-100 px-3 py-2 shrink-0">
             <p class="text-[11px] font-bold text-emerald-950 uppercase tracking-wider mb-1">Preguntas Frecuentes:</p>
             <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
               <button type="button" onclick="enviarPreguntaRapida('¿Cuándo me conviene comprar para evitar quiebre de stock?')" class="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full font-semibold transition-scale shadow-2xs">
@@ -198,22 +198,25 @@
             </div>
           </div>
 
-          <!-- Área de Conversación (Historial de Mensajes) -->
-          <div id="chatMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto max-h-[340px] bg-[#f7faf8] text-xs md:text-sm">
+          <!-- Área de Conversación (Historial de Mensajes con scroll interno limpio) -->
+          <div id="chatMessages" class="flex-1 min-h-[160px] p-3.5 space-y-3 overflow-y-auto bg-[#f7faf8] text-xs md:text-sm">
             <!-- Renderizado dinámico de mensajes -->
           </div>
 
-          <!-- Indicador de grabación de voz (oculto por defecto) -->
-          <div id="estadoVozChat" class="hidden px-3 py-1.5 bg-rose-50 border-t border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2">
-            <span class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
-              <span id="textoEstadoVozChat">Escuchando... habla tu consulta ahora</span>
+          <!-- Indicador de grabación de voz con botón directo de Enviar (oculto por defecto) -->
+          <div id="estadoVozChat" class="hidden px-3 py-2 bg-rose-50 border-t border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2 shrink-0">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping shrink-0"></span>
+              <span id="textoEstadoVozChat" class="truncate">Escuchando... habla ahora</span>
             </span>
-            <button type="button" onclick="detenerDictadoVoz()" class="text-[11px] underline font-extrabold text-rose-900 hover:text-rose-700">Detener</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="enviarDictadoVoz()" class="px-2.5 py-1 rounded-lg bg-[#2d6a4f] hover:bg-[#1b4332] text-white text-[11px] font-extrabold shadow-2xs">Enviar audio</button>
+              <button type="button" onclick="detenerDictadoVoz(false)" class="px-2 py-1 rounded-lg bg-white border border-rose-300 text-[11px] font-extrabold text-rose-900 hover:bg-rose-100">Detener</button>
+            </div>
           </div>
 
           <!-- Barra de Entrada de Texto, Audio por Voz y Envío -->
-          <form id="formChatbot" onsubmit="enviarMensajeUsuario(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-1.5">
+          <form id="formChatbot" onsubmit="enviarMensajeUsuario(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-1.5 shrink-0">
             <button type="button" id="btnVozChat" onclick="alternarDictadoVoz()" class="px-2.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#1b4332] border border-emerald-300 font-bold rounded-xl transition-scale shadow-2xs flex items-center justify-center shrink-0 focus-ring" title="Mandar consulta por voz (micrófono)" aria-label="Dictar consulta por voz" aria-pressed="false">
               <span id="iconoVozChat" class="text-base leading-none" aria-hidden="true">🎤</span>
             </button>
@@ -1433,11 +1436,16 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
 
     function enviarMensajeUsuario(e) {
       if (e) e.preventDefault();
+      // Si el micrófono sigue activo, detenerlo primero sin borrar el texto
+      if (escuchandoVoz) {
+        detenerDictadoVoz(false);
+      }
       const input = document.getElementById('inputMensajeChat');
       if (!input) return;
-      const txt = input.value.trim();
+      const txt = (input.value || ultimoTextoDictado || '').trim();
       if (!txt) return;
 
+      ultimoTextoDictado = '';
       agregarMensajeChat('usuario', txt);
       input.value = '';
 
@@ -1450,7 +1458,8 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
     // 10.b ENTRADA POR VOZ (MICRÓFONO) EN EL CHATBOT PARA ADULTOS MAYORES
     let reconocimientoVoz = null;
     let escuchandoVoz = false;
-    let yaEnviadoPorVoz = false;
+    let ultimoTextoDictado = '';
+    let timerInicioVoz = null;
 
     function actualizarUIVoz(activo, mensajeEstado) {
       const btn = document.getElementById('btnVozChat');
@@ -1474,12 +1483,37 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
       }
     }
 
-    function detenerDictadoVoz() {
-      if (reconocimientoVoz && escuchandoVoz) {
-        try { reconocimientoVoz.stop(); } catch (e) {}
+    function detenerDictadoVoz(enviarAlFinal) {
+      if (timerInicioVoz) {
+        clearTimeout(timerInicioVoz);
+        timerInicioVoz = null;
       }
+      const textoCapturado = ((document.getElementById('inputMensajeChat') || {}).value || ultimoTextoDictado || '').trim();
       escuchandoVoz = false;
       actualizarUIVoz(false);
+      if (reconocimientoVoz) {
+        try {
+          reconocimientoVoz.onend = null;
+          reconocimientoVoz.stop();
+        } catch (e) {}
+      }
+      const input = document.getElementById('inputMensajeChat');
+      if (input && textoCapturado) {
+        input.value = textoCapturado;
+      }
+      if (enviarAlFinal && textoCapturado) {
+        enviarMensajeUsuario();
+      }
+    }
+
+    function enviarDictadoVoz() {
+      const textoActual = ((document.getElementById('inputMensajeChat') || {}).value || ultimoTextoDictado || '').trim();
+      if (!textoActual) {
+        detenerDictadoVoz(false);
+        agregarMensajeChat('bot', 'Todavía no se detectó voz en el micrófono. Verifica que tu micrófono esté activo en el navegador e intenta hablar de nuevo, o escribe tu consulta.');
+        return;
+      }
+      detenerDictadoVoz(true);
     }
 
     function alternarDictadoVoz() {
@@ -1490,12 +1524,13 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
       }
 
       if (escuchandoVoz) {
-        detenerDictadoVoz();
+        // Si ya hay texto dictado al tocar el micrófono de nuevo, simplemente detiene y deja el texto listo para enviar
+        detenerDictadoVoz(false);
         return;
       }
 
       if (window.location.protocol === 'file:') {
-        agregarMensajeChat('bot', 'El micrófono está bloqueado por seguridad cuando abres el archivo local (`file://`). **Súbelo a GitHub Pages (HTTPS)** o ábrelo en `http://localhost` y el micrófono funcionará automáticamente.');
+        agregarMensajeChat('bot', 'El micrófono está bloqueado por seguridad cuando abres el archivo local (`file://`). Ábrelo desde **GitHub Pages (HTTPS)** o `http://localhost`.');
         return;
       }
 
@@ -1506,42 +1541,43 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
         reconocimientoVoz = new SpeechRecognitionAPI();
         reconocimientoVoz.lang = 'es-ES';
         reconocimientoVoz.interimResults = true;
-        reconocimientoVoz.continuous = false;
+        reconocimientoVoz.continuous = true;
         reconocimientoVoz.maxAlternatives = 1;
 
-        let textoFinal = '';
-        yaEnviadoPorVoz = false;
+        ultimoTextoDictado = '';
+        escuchandoVoz = true;
         actualizarUIVoz(true, 'Activando micrófono...');
 
+        // Salvavidas por si el navegador en PC no dispara onstart
+        timerInicioVoz = setTimeout(() => {
+          if (escuchandoVoz && !ultimoTextoDictado) {
+            const txtEstado = document.getElementById('textoEstadoVozChat');
+            if (txtEstado && txtEstado.textContent.includes('Activando')) {
+              txtEstado.textContent = 'Habla ahora y presiona "Enviar audio"';
+            }
+          }
+        }, 2500);
+
         reconocimientoVoz.onstart = () => {
+          if (timerInicioVoz) { clearTimeout(timerInicioVoz); timerInicioVoz = null; }
           escuchandoVoz = true;
-          actualizarUIVoz(true, 'Escuchando... habla tu consulta ahora');
+          actualizarUIVoz(true, 'Escuchando... habla y presiona Enviar');
         };
 
         reconocimientoVoz.onresult = (event) => {
-          let interino = '';
-          let acumuladoFinal = '';
+          let acumulado = '';
           for (let i = 0; i < event.results.length; i++) {
-            const trans = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              acumuladoFinal += trans + ' ';
-            } else {
-              interino += trans;
-            }
+            acumulado += event.results[i][0].transcript + ' ';
           }
-          textoFinal = acumuladoFinal.trim();
+          ultimoTextoDictado = acumulado.trim();
           const input = document.getElementById('inputMensajeChat');
-          if (input) {
-            input.value = (textoFinal || interino).trim();
-          }
-          if (textoFinal && !yaEnviadoPorVoz) {
-            yaEnviadoPorVoz = true;
-            try { reconocimientoVoz.stop(); } catch (e) {}
-            enviarMensajeUsuario();
+          if (input && ultimoTextoDictado) {
+            input.value = ultimoTextoDictado;
           }
         };
 
         reconocimientoVoz.onerror = (event) => {
+          if (timerInicioVoz) { clearTimeout(timerInicioVoz); timerInicioVoz = null; }
           escuchandoVoz = false;
           actualizarUIVoz(false);
           if (event.error === 'aborted') return;
@@ -1550,7 +1586,7 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
           } else if (event.error === 'audio-capture') {
             agregarMensajeChat('bot', 'No se detectó ningún micrófono disponible en este dispositivo.');
           } else if (event.error === 'network') {
-            agregarMensajeChat('bot', 'El reconocimiento de voz requiere conexión a internet y abrir la web desde HTTPS (GitHub Pages) o localhost.');
+            agregarMensajeChat('bot', 'El reconocimiento de voz requiere conexión a internet y usar Chrome, Edge o Safari (algunos navegadores como Brave bloquean el servicio de voz).');
           } else if (event.error === 'no-speech') {
             agregarMensajeChat('bot', 'No escuché ninguna voz. Presiona el micrófono nuevamente y habla cerca del dispositivo.');
           } else {
@@ -1559,11 +1595,14 @@ Le sugiero escribir el nombre de su insulina (por ejemplo: **Lantus**, **Novolin
         };
 
         reconocimientoVoz.onend = () => {
+          if (timerInicioVoz) { clearTimeout(timerInicioVoz); timerInicioVoz = null; }
+          const estabaEscuchando = escuchandoVoz;
           escuchandoVoz = false;
           actualizarUIVoz(false);
           const input = document.getElementById('inputMensajeChat');
-          if (!yaEnviadoPorVoz && input && input.value.trim()) {
-            yaEnviadoPorVoz = true;
+          const textoFinal = ((input && input.value) || ultimoTextoDictado || '').trim();
+          if (estabaEscuchando && textoFinal) {
+            if (input) input.value = textoFinal;
             enviarMensajeUsuario();
           }
         };
