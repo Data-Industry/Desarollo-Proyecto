@@ -444,7 +444,7 @@ def construir_html_mvp(
   <!-- ENCABEZADO ACCESIBLE: TÍTULO + LETRA + AUDIO APILADOS A LA IZQUIERDA, CHATBOT BLANCO ARRIBA A LA DERECHA -->
   <header id="siteHeader" class="bg-[#1b4332] text-white shadow-md sticky top-0 z-50 border-b border-[#2d6a4f]">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-      <!-- COLUMNA IZQUIERDA: TÍTULO + CONTROLES DE LETRA + CONTROLES DE AUDIO (TODO DENTRO DE LA FRANJA VERDE) -->
+      <!-- COLUMNA IZQUIERDA: TÍTULO + CONTROLES DE LETRA + CONTROLES DE AUDIO (DENTRO DE LA FRANJA VERDE) -->
       <div class="flex flex-col gap-2.5 flex-1">
         <div class="flex items-center gap-3">
           <img src="{logo_data_uri}" alt="Logo GlucoGuía" class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-[#f7faf8] p-1 shadow-sm object-contain shrink-0">

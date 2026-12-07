@@ -42,6 +42,8 @@ Thumbs.db
 # Logs
 *.log
 
-# Bibliografia no rastreada
+# Bibliografia y extras locales no rastreados
 Libro optimizaci*/
 libro optimizaci*/
+extras/
+Extra/

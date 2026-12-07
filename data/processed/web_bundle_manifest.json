@@ -2,27 +2,27 @@
   "branch_count": 16,
   "bundle_schema_version": 1,
   "currency": "BOB",
-  "currency_date": "2026-12-01",
+  "currency_date": "2026-12-07",
   "currency_direction": "BOB_PER_USD",
   "currency_source": "Banco Central de Bolivia (BCB - Grafico Evolutivo)",
-  "data_as_of": "2026-12-01T11:49:44.199384+00:00",
-  "generated_at": "2026-12-01T12:02:45.163028+00:00",
-  "input_fingerprint": "5059d7c87ab1be95f750d5c2ed1e34961f3e209ef880e2f21ae475d463c52df8",
+  "data_as_of": "2026-12-07T12:16:07.058886+00:00",
+  "generated_at": "2026-12-07T12:20:59.498204+00:00",
+  "input_fingerprint": "d03b02c4dab8a9cf0d7be01a5562491da50ac12c2c3d6fbe9dbd1506a9e825f9",
   "model": {
     "name": "RandomForest",
-    "sha256": "8f27d035407ee6d524ad96756686ee5fe48e51f31aabf2e25a37ba86fe71684d",
+    "sha256": "a342cd72d4e411cd520c639acacfe95c61a1e266a5222dd7fc4b57317777f45b",
     "target_type": "CURRENT_STOCK_PROXY",
     "threshold": 0.05
   },
   "pharmacy_chain_count": 3,
-  "pipeline_version": "0110dde",
+  "pipeline_version": "8f8354a",
   "product_count": 43,
   "source_snapshot": {
-    "filename": "insulina_precios_stock_20261201_074900.csv",
-    "sha256": "3f31d2ca92ee2e5823072d09fe7f215bc4488299019839c02eacc079de566f96"
+    "filename": "insulina_precios_stock_20261207_081525.csv",
+    "sha256": "c3953efec210bcb4185a677d36baaa713cfbb70caff8fa77048dc07806cf431c"
   },
   "warnings": [
-    "RISK_STOCK_DISAGREEMENT: 35 registros con stock disponible y riesgo rojo",
+    "RISK_STOCK_DISAGREEMENT: 33 registros con stock disponible y riesgo rojo",
     "SINGLE_RISK_CLASS: todos los registros tienen ROJO_ALTO_RIESGO",
     "STOCK_UNVERIFIED: Farmacias Telchi aparece en catálogo sin confirmación de inventario"
   ]
